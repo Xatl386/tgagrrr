@@ -1,0 +1,49 @@
+[Unit]
+Description=Telegram Aggregator (Hybrid Mode - Aggregator + Control Bot)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/tgagr/git-repo
+ExecStart=/usr/bin/python3 /root/tgagr/git-repo/run_both.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Ограничения ресурсов
+MemoryMax=200M
+CPUQuota=30%
+
+# Переменные окружения
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
+
+# ==============================================================================
+# Инструкция по использованию:
+# ==============================================================================
+#
+# 1. Замените 'your_username' на ваше имя пользователя в Ubuntu
+#    Узнать имя: whoami
+#
+# 2. Скопируйте этот файл в systemd:
+#    sudo cp tgagr.service /etc/systemd/system/
+#
+# 3. Перезагрузите systemd:
+#    sudo systemctl daemon-reload
+#
+# 4. Запустите бота:
+#    sudo systemctl start tgagr
+#
+# 5. Включите автозапуск:
+#    sudo systemctl enable tgagr
+#
+# 6. Проверьте статус:
+#    sudo systemctl status tgagr
+#
+# ==============================================================================
+

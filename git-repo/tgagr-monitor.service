@@ -1,0 +1,25 @@
+[Unit]
+Description=Telegram Aggregator Monitor - Auto-restart Control Bot
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/tgagr/git-repo
+ExecStart=/usr/bin/python3 /root/tgagr/git-repo/control_bot_monitor.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Ограничения ресурсов
+MemoryMax=100M
+CPUQuota=20%
+
+# Переменные окружения
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
+
